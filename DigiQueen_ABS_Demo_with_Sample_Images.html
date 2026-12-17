@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ABS Silk & Hypermart — a sample shopping website concept.">
+  <title>ABS Silk &amp; Hypermart | Demo Website</title>
+  <style>
+    :root {
+      --wine: #57233c;
+      --wine-dark: #351326;
+      --gold: #d6ad70;
+      --cream: #fffaf4;
+      --sand: #f4e8dc;
+      --ink: #29232a;
+      --muted: #756b70;
+      --white: #fff;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--ink);
+      background: var(--cream);
+      line-height: 1.6;
+    }
+    .topbar {
+      padding: 8px 16px;
+      text-align: center;
+      color: var(--white);
+      background: var(--wine-dark);
+      font-size: 13px;
+      letter-spacing: .4px;
+    }
+    header {
+      background: var(--white);
+      border-bottom: 1px solid #eee4e7;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .nav-wrap {
+      max-width: 1120px;
+      margin: auto;
+      padding: 16px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .brand {
+      color: var(--wine);
+      font-family: Georgia, serif;
+      font-size: 23px;
+      font-weight: bold;
+      text-decoration: none;
+      line-height: 1.15;
+    }
+    .brand small {
+      display: block;
+      color: var(--muted);
+      font: 10px Arial, sans-serif;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-top: 5px;
+    }
+    nav { display: flex; gap: 24px; flex-wrap: wrap; }
+    nav a {
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    nav a:hover { color: var(--wine); }
+    .hero {
+      min-height: 510px;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 80px 20px;
+      background:
+        linear-gradient(110deg, rgba(53,19,38,.88), rgba(87,35,60,.68)),
+        radial-gradient(circle at 80% 20%, #d6ad70 0, transparent 35%),
+        linear-gradient(135deg, #8b5367, #351326);
+      color: var(--white);
+    }
+    .hero-content { max-width: 760px; }
+    .eyebrow {
+      color: #f2d8b2;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      font-size: 12px;
+      font-weight: bold;
+    }
+    h1, h2, h3 { font-family: Georgia, 'Times New Roman', serif; }
+    .hero h1 {
+      font-size: clamp(38px, 7vw, 66px);
+      line-height: 1.08;
+      margin: 18px 0;
+    }
+    .hero p {
+      max-width: 580px;
+      margin: 0 auto 28px;
+      color: #f8edf1;
+      font-size: 17px;
+    }
+    .btn {
+      display: inline-block;
+      border: 0;
+      border-radius: 4px;
+      padding: 13px 23px;
+      background: var(--gold);
+      color: #2b1721;
+      text-decoration: none;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .btn:hover { filter: brightness(1.06); }
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border: 1px solid rgba(255,255,255,.75);
+      margin-left: 8px;
+    }
+    .section {
+      max-width: 1120px;
+      margin: auto;
+      padding: 72px 22px;
+    }
+    .section-heading { text-align: center; margin-bottom: 34px; }
+    .section-heading .eyebrow { color: var(--wine); }
+    .section-heading h2 {
+      color: var(--wine);
+      font-size: clamp(30px, 4vw, 42px);
+      margin: 8px 0;
+    }
+    .section-heading p { color: var(--muted); margin: 0 auto; max-width: 620px; }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+    .card {
+      background: var(--white);
+      border: 1px solid #eee3e4;
+      border-radius: 9px;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(53,19,38,.06);
+    }
+    .card-image {
+      display: block;
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      background: #eee4e7;
+    }
+    .image-caption {
+      padding: 7px 14px;
+      color: var(--muted);
+      background: #fff;
+      font-size: 11px;
+      text-align: center;
+    }
+    .card-body { padding: 20px; }
+    .card-body h3 { color: var(--wine); margin: 0 0 7px; font-size: 22px; }
+    .card-body p { color: var(--muted); margin: 0; font-size: 14px; }
+    .about {
+      background: var(--sand);
+    }
+    .about-inner {
+      max-width: 900px;
+      margin: auto;
+      text-align: center;
+      padding: 68px 22px;
+    }
+    .about h2 { color: var(--wine); font-size: 36px; margin: 0 0 14px; }
+    .about p { max-width: 720px; margin: auto; color: #5f5359; }
+    .contact-box {
+      background: var(--wine);
+      color: var(--white);
+      text-align: center;
+      border-radius: 10px;
+      padding: 42px 22px;
+    }
+    .contact-box h2 { font-size: 34px; margin: 0 0 8px; }
+    .contact-box p { color: #f4e7ed; margin: 0 auto 22px; max-width: 600px; }
+    footer {
+      text-align: center;
+      padding: 25px 16px;
+      background: var(--wine-dark);
+      color: #eadde3;
+      font-size: 13px;
+    }
+    .demo-note {
+      background: #fff2d9;
+      color: #694a1e;
+      padding: 10px 16px;
+      text-align: center;
+      font-size: 12px;
+    }
+    @media (max-width: 720px) {
+      .nav-wrap { flex-direction: column; }
+      nav { justify-content: center; gap: 14px; }
+      .hero { min-height: 440px; padding: 65px 18px; }
+      .hero p { font-size: 15px; }
+      .btn-outline { margin: 10px 0 0; }
+      .cards { grid-template-columns: 1fr; }
+      .card-image { height: 190px; }
+      .section { padding: 54px 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">A SAMPLE WEBSITE CONCEPT • DESIGNED BY DIGI QUEEN</div>
+
+  <header>
+    <div class="nav-wrap">
+      <a class="brand" href="#home">ABS Silk &amp; Hypermart
+        <small>Style • Quality • Everyday Needs</small>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="#collections">Collections</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <div class="eyebrow">Welcome to ABS Silk &amp; Hypermart</div>
+        <h1>Everyday Shopping,<br>Made Special.</h1>
+        <p>Discover beautiful fashion, elegant collections and everyday essentials — all in one place.</p>
+        <a class="btn" href="#collections">Explore Collections</a>
+        <a class="btn btn-outline" href="#contact">Get in Touch</a>
+      </div>
+    </section>
+
+    <section class="section" id="collections">
+      <div class="section-heading">
+        <div class="eyebrow">Explore our range</div>
+        <h2>Our Collections</h2>
+        <p>A sample showcase of the shopping categories that can be featured on the store's website.</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <img class="card-image" src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Colourful traditional silk saree fabric" loading="lazy">
+          <div class="image-caption">Illustrative sample image</div>
+          <div class="card-body">
+            <h3>Silk &amp; Sarees</h3>
+            <p>Celebrate special moments with elegant traditional styles.</p>
+          </div>
+        </article>
+        <article class="card">
+          <img class="card-image" src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Fashion clothing displayed in a retail store" loading="lazy">
+          <div class="image-caption">Illustrative sample image</div>
+          <div class="card-body">
+            <h3>Fashion &amp; Readymades</h3>
+            <p>Explore everyday fashion and wardrobe essentials.</p>
+          </div>
+        </article>
+        <article class="card">
+          <img class="card-image" src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Fresh grocery produce in a market" loading="lazy">
+          <div class="image-caption">Illustrative sample image</div>
+          <div class="card-body">
+            <h3>Hypermarket Essentials</h3>
+            <p>Everyday products and household needs in one convenient place.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="about" id="about">
+      <div class="about-inner">
+        <div class="eyebrow">A little about us</div>
+        <h2>Shopping Made Convenient</h2>
+        <p>This is a sample website layout created to demonstrate how ABS Silk &amp; Hypermart could present its business online. Store details, product photos, address and contact information should be added only after they are confirmed by the business.</p>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="contact-box">
+        <h2>We'd Love to Hear From You</h2>
+        <p>Have a question about the collections? Add the store's approved phone number, WhatsApp link and address here.</p>
+        <a class="btn" href="mailto:hello@example.com">Contact Us</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div>© <span id="year"></span> ABS Silk &amp; Hypermart — Sample Website Concept</div>
+    <div>Website demo by Digi Queen</div>
+  </footer>
+
+  <div class="demo-note">Demo only: this is not an official ABS Silk &amp; Hypermart website.</div>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
